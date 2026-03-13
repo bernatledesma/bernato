@@ -1,0 +1,396 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Bernato | Mixing & Sound Design</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+
+body{
+font-family:'Inter',sans-serif;
+background:#0b0b0e;
+color:#fff;
+line-height:1.6;
+-webkit-font-smoothing:antialiased;
+overflow-x:hidden;
+}
+
+/* Animated gradient background */
+.bg-glow{
+position:fixed;
+top:0;
+left:0;
+width:100%;
+height:100%;
+z-index:-1;
+background:
+radial-gradient(circle at 20% 20%,rgba(77,163,255,0.15),transparent 40%),
+radial-gradient(circle at 80% 0%,rgba(124,108,255,0.18),transparent 40%),
+radial-gradient(circle at 50% 80%,rgba(77,163,255,0.12),transparent 40%);
+animation:moveGlow 14s infinite alternate ease-in-out;
+}
+
+@keyframes moveGlow{
+0%{transform:translateY(0px)}
+100%{transform:translateY(-80px)}
+}
+
+nav{
+position:fixed;
+top:0;
+width:100%;
+background:rgba(10,10,14,0.65);
+backdrop-filter:blur(12px);
+border-bottom:1px solid rgba(255,255,255,0.05);
+z-index:100;
+}
+
+.nav-inner{
+max-width:1200px;
+margin:auto;
+display:flex;
+justify-content:space-between;
+align-items:center;
+padding:16px 20px;
+}
+
+.logo{
+font-weight:600;
+letter-spacing:2px;
+}
+
+nav a{
+color:#bbb;
+text-decoration:none;
+margin-left:22px;
+font-size:14px;
+transition:0.25s;
+}
+
+nav a:hover{color:white}
+
+header{
+min-height:100vh;
+display:flex;
+flex-direction:column;
+justify-content:center;
+align-items:center;
+text-align:center;
+padding:120px 20px 80px 20px;
+}
+
+h1{
+font-size:70px;
+letter-spacing:3px;
+margin-bottom:20px;
+background:linear-gradient(90deg,#ffffff,#9ecbff);
+-webkit-background-clip:text;
+color:transparent;
+animation:fadeUp 1.2s ease;
+}
+
+.subtitle{
+font-size:21px;
+max-width:700px;
+opacity:0.75;
+margin-bottom:45px;
+animation:fadeUp 1.6s ease;
+}
+
+.cta{
+background:linear-gradient(135deg,#4da3ff,#7c6cff);
+padding:15px 34px;
+border-radius:12px;
+text-decoration:none;
+color:white;
+font-weight:600;
+transition:0.3s;
+box-shadow:0 12px 40px rgba(0,0,0,0.45);
+animation:fadeUp 2s ease;
+}
+
+.cta:hover{
+transform:translateY(-4px) scale(1.03);
+}
+
+section{
+padding:110px 20px;
+max-width:1200px;
+margin:auto;
+}
+
+.section-title{
+font-size:40px;
+margin-bottom:70px;
+text-align:center;
+position:relative;
+}
+
+.section-title:after{
+content:"";
+width:60px;
+height:3px;
+background:#4da3ff;
+position:absolute;
+left:50%;
+transform:translateX(-50%);
+bottom:-18px;
+border-radius:3px;
+}
+
+.services{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
+gap:32px;
+}
+
+.card{
+background:linear-gradient(145deg,#141419,#0f0f13);
+padding:36px;
+border-radius:18px;
+transition:0.35s;
+border:1px solid rgba(255,255,255,0.05);
+position:relative;
+overflow:hidden;
+}
+
+.card:before{
+content:"";
+position:absolute;
+width:120%;
+height:120%;
+background:radial-gradient(circle,#4da3ff22,transparent 60%);
+top:-40%;
+left:-40%;
+opacity:0;
+transition:0.5s;
+}
+
+.card:hover:before{opacity:1}
+
+.card:hover{
+transform:translateY(-10px);
+border-color:#4da3ff;
+box-shadow:0 20px 60px rgba(0,0,0,0.6);
+}
+
+.card h3{
+margin-bottom:14px;
+font-size:20px;
+}
+
+.portfolio{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
+gap:28px;
+}
+
+.work{
+background:#121217;
+border-radius:16px;
+overflow:hidden;
+border:1px solid rgba(255,255,255,0.05);
+transition:0.35s;
+position:relative;
+}
+
+.work:hover{
+transform:translateY(-8px) scale(1.02);
+box-shadow:0 20px 60px rgba(0,0,0,0.6);
+}
+
+.cover{
+height:190px;
+background:linear-gradient(120deg,#2a2a35,#1a1a22);
+display:flex;
+align-items:center;
+justify-content:center;
+font-size:14px;
+color:#777;
+}
+
+.work-info{
+padding:22px;
+}
+
+.work-info h4{
+margin-bottom:6px;
+}
+
+.about{
+text-align:center;
+max-width:760px;
+margin:auto;
+opacity:0.85;
+font-size:19px;
+}
+
+.contact{
+text-align:center;
+}
+
+.contact p{
+margin-bottom:28px;
+font-size:18px;
+}
+
+footer{
+text-align:center;
+padding:45px;
+font-size:14px;
+opacity:0.5;
+border-top:1px solid rgba(255,255,255,0.05);
+}
+
+/* Scroll animation */
+.reveal{
+opacity:0;
+transform:translateY(40px);
+transition:1s;
+}
+
+.reveal.visible{
+opacity:1;
+transform:translateY(0);
+}
+
+@keyframes fadeUp{
+from{opacity:0;transform:translateY(40px)}
+to{opacity:1;transform:translateY(0)}
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="bg-glow"></div>
+
+<nav>
+<div class="nav-inner">
+<div class="logo">BERNATO</div>
+<div>
+<a href="#services">Serveis</a>
+<a href="#work">Treballs</a>
+<a href="#about">Sobre mi</a>
+<a href="#contact">Contacte</a>
+</div>
+</div>
+</nav>
+
+<header>
+<h1>Bernato</h1>
+<p class="subtitle">Mixing Engineer · Mastering · Sound Design per música, publicitat, cinema i documentals.</p>
+<a class="cta" href="#contact">Treballa amb mi</a>
+</header>
+
+<section id="services" class="reveal">
+<h2 class="section-title">Serveis</h2>
+
+<div class="services">
+
+<div class="card">
+<h3>Mixing</h3>
+<p>Mescla professional amb profunditat, claredat i impacte per a produccions modernes.</p>
+</div>
+
+<div class="card">
+<h3>Mastering</h3>
+<p>Mastering final optimitzat per streaming, cinema i broadcast.</p>
+</div>
+
+<div class="card">
+<h3>Sound Design</h3>
+<p>Disseny sonor creatiu per cinema, documentals i publicitat.</p>
+</div>
+
+<div class="card">
+<h3>Post‑Producció</h3>
+<p>Edició, neteja i preparació final d'àudio per projectes audiovisuals.</p>
+</div>
+
+</div>
+</section>
+
+<section id="work" class="reveal">
+<h2 class="section-title">Treballs seleccionats</h2>
+
+<div class="portfolio">
+
+<div class="work">
+<div class="cover">Portada disc</div>
+<div class="work-info">
+<h4>Artist — Album</h4>
+<p>Mixing & Mastering</p>
+</div>
+</div>
+
+<div class="work">
+<div class="cover">Portada disc</div>
+<div class="work-info">
+<h4>Artist — Single</h4>
+<p>Mixing</p>
+</div>
+</div>
+
+<div class="work">
+<div class="cover">Film still</div>
+<div class="work-info">
+<h4>Film / Documental</h4>
+<p>Sound Design</p>
+</div>
+</div>
+
+<div class="work">
+<div class="cover">Brand visual</div>
+<div class="work-info">
+<h4>Campanya publicitària</h4>
+<p>Disseny de so</p>
+</div>
+</div>
+
+</div>
+
+</section>
+
+<section id="about" class="reveal">
+<h2 class="section-title">Sobre mi</h2>
+<p class="about">
+Sóc Bernato, enginyer de mescla i tècnic de so especialitzat en música i producció audiovisual. Treballo amb artistes, productores i agències per aconseguir un so modern, potent i emocionalment impactant.
+</p>
+</section>
+
+<section id="contact" class="reveal">
+<h2 class="section-title">Contacte</h2>
+
+<div class="contact">
+<p>Disponible per projectes de música, cinema i publicitat.</p>
+
+<p><b>Email:</b> your@email.com</p>
+
+<a class="cta" href="mailto:your@email.com">Contactar</a>
+</div>
+
+</section>
+
+<footer>
+© 2026 Bernato — Mixing & Sound Design
+</footer>
+
+<script>
+const observer=new IntersectionObserver(entries=>{
+entries.forEach(entry=>{
+if(entry.isIntersecting){
+entry.target.classList.add("visible")
+}
+})
+})
+
+document.querySelectorAll(".reveal").forEach(el=>observer.observe(el))
+</script>
+
+</body>
+</html>
